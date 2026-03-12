@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมคำนวณ BMI ของฉัน</title>
+    <style>
+        body { font-family: 'Kanit', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        h2 { color: #333; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background-color: #0056b3; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2rem; }
+        .interpretation { margin-top: 10px; color: #555; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>คำนวณค่า BMI</h2>
+    <input type="number" id="weight" placeholder="น้ำหนัก (กก.)">
+    <input type="number" id="height" placeholder="ส่วนสูง (ซม.)">
+    <button onclick="calculateBMI()">คำนวณเลย</button>
+    
+    <div id="result"></div>
+    <div id="interpretation" class="interpretation"></div>
+</div>
+
+<script>
+    function calculateBMI() {
+        const weight = parseFloat(document.getElementById('weight').value);
+        const height = parseFloat(document.getElementById('height').value) / 100; // แปลงเป็นเมตร
+
+        if (weight > 0 && height > 0) {
+            const bmi = (weight / (height * height)).toFixed(2);
+            let message = "";
+            let color = "";
+
+            if (bmi < 18.5) { message = "น้ำหนักน้อย / ผอม"; color = "#ffcc00"; }
+            else if (bmi >= 18.5 && bmi <= 22.9) { message = "ปกติ (สุขภาพดี)"; color = "#28a745"; }
+            else if (bmi >= 23.0 && bmi <= 24.9) { message = "ท้วม / โรคอ้วนระดับ 0"; color = "#fd7e14"; }
+            else if (bmi >= 25.0 && bmi <= 29.9) { message = "อ้วน / โรคอ้วนระดับ 1"; color = "#dc3545"; }
+            else { message = "อ้วนมาก / โรคอ้วนระดับ 2"; color = "#721c24"; }
+
+            document.getElementById('result').innerHTML = `ค่า BMI ของคุณคือ: ${bmi}`;
+            document.getElementById('result').style.color = color;
+            document.getElementById('interpretation').innerHTML = `เกณฑ์: ${message}`;
+        } else {
+            alert("กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้องครับ");
+        }
+    }
+</script>
+
+</body>
+</html>
